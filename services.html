@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Luminova Creative</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0066ff;
+            --dark: #0f1113;
+            --soft-bg: #f5f5f7;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--dark);
+            background-color: #fff;
+            padding-top: 90px;
+        }
+
+        /* --- NAVBAR (Consistent) --- */
+        .navbar { background: rgba(255, 255, 255, .95); backdrop-filter: blur(10px); border-bottom: 1px solid #eee; padding: 15px 0; }
+        .spark-logo { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--dark); }
+        .spark-icon { width: 42px; height: 42px; background: linear-gradient(135deg, #0066ff, #00c2ff); border-radius: 14px 4px; position: relative; }
+        .spark-icon::after { content: ""; width: 14px; height: 14px; background: #fff; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg); border-radius: 3px; }
+        .spark-text { font-weight: 800; letter-spacing: 2px; }
+        .nav-link { font-weight: 700; text-transform: uppercase; font-size: .85rem; margin: 0 12px; }
+        .nav-link.active { color: var(--primary) !important; }
+        .btn-contact-nav { background: var(--dark); color: #fff !important; padding: 10px 25px; border-radius: 100px; font-weight: 700; text-decoration: none; font-size: 0.85rem; }
+
+        /* --- HERO --- */
+        .header-section { padding: 120px 0 60px; text-align: center; }
+        .header-section h1 { font-weight: 800; font-size: clamp(3rem, 8vw, 5.5rem); letter-spacing: -3px; line-height: 0.9; margin-bottom: 20px; }
+        
+        /* --- BENTO GRID SERVICES --- */
+        .bento-container { padding-bottom: 100px; }
+        
+        .bento-card {
+            background: var(--soft-bg);
+            border-radius: 40px;
+            padding: 50px;
+            height: 100%;
+            transition: 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bento-card:hover {
+            background: #fff;
+            border-color: var(--primary);
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.05);
+        }
+
+        .bento-card i { font-size: 3.5rem; color: var(--primary); margin-bottom: 30px; display: block; }
+        .bento-card h3 { font-weight: 800; font-size: 2rem; margin-bottom: 15px; }
+        .bento-card p { color: #666; font-size: 1.1rem; }
+        
+        /* Highlighted Card */
+        .bento-card.dark { background: var(--dark); color: #fff; }
+        .bento-card.dark i { color: #00c2ff; }
+        .bento-card.dark p { color: #aaa; }
+
+        /* Feature List */
+        .feature-list { list-style: none; padding: 0; margin-top: 30px; }
+        .feature-list li { margin-bottom: 12px; font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; }
+        .feature-list li i { font-size: 1.2rem; margin-bottom: 0; margin-right: 10px; color: var(--primary); }
+
+        /* --- CALL TO ACTION --- */
+        .cta-box {
+            background: var(--primary);
+            border-radius: 60px;
+            padding: 100px 50px;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 100px;
+        }
+        .cta-box h2 { font-weight: 800; font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 30px; }
+
+        /* --- FOOTER (Matches Index) --- */
+        .footer { padding: 100px 0 40px; border-top: 1px solid #eee; background: white; }
+        .footer a { text-decoration: none; color: #777; display: block; margin-bottom: 10px; transition: 0.3s; }
+        .footer a:hover { color: var(--primary); }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="spark-logo" href="index.html">
+                <div class="spark-icon"></div>
+                <span class="spark-text">LUMINOVA</span>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+                <ul class="navbar-nav align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item ms-lg-3"><a class="btn-contact-nav" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="header-section">
+        <div class="container">
+            <h6 class="text-primary fw-bold text-uppercase mb-3" style="letter-spacing: 5px;">What We Do</h6>
+            <h1>ELEVATING<br>YOUR BRAND.</h1>
+            <p class="text-muted lead mt-4 mx-auto" style="max-width: 600px;">Kami melampaui batasan kreatif untuk memberikan solusi yang tidak hanya indah, tapi juga berdampak nyata.</p>
+        </div>
+    </header>
+
+    <section class="bento-container">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <div class="bento-card dark">
+                        <i class="bi bi-stars"></i>
+                        <h3>Event Management</h3>
+                        <p>Kami merancang pengalaman fisik yang memukau audiens. Dari panggung megah hingga peluncuran produk yang intim.</p>
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check2"></i> Concept & Theme Development</li>
+                            <li><i class="bi bi-check2"></i> Technical Production & Lighting</li>
+                            <li><i class="bi bi-check2"></i> Venue & Vendor Coordination</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="bento-card">
+                        <i class="bi bi-camera-reels"></i>
+                        <h3>Production</h3>
+                        <p>Konten sinematik yang bercerita tentang jiwa brand Anda.</p>
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check2"></i> Corporate Video</li>
+                            <li><i class="bi bi-check2"></i> Social Content</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="bento-card">
+                        <i class="bi bi-lightning"></i>
+                        <h3>Strategy</h3>
+                        <p>Analisis tajam untuk menempatkan brand Anda di posisi puncak.</p>
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check2"></i> Digital Marketing</li>
+                            <li><i class="bi bi-check2"></i> Brand Positioning</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="bento-card">
+                        <div class="row align-items-center">
+                            <div class="col-md-7">
+                                <i class="bi bi-brush"></i>
+                                <h3>Visual Design</h3>
+                                <p>Identitas visual yang ikonik dan tak lekang oleh waktu untuk setiap media.</p>
+                                <ul class="feature-list">
+                                    <li><i class="bi bi-check2"></i> Logo & Identity Systems</li>
+                                    <li><i class="bi bi-check2"></i> UI/UX Design Interface</li>
+                                    <li><i class="bi bi-check2"></i> Rebranding Strategy</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-5 d-none d-md-block">
+                                <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=500" class="img-fluid rounded-4 shadow" alt="Design">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <section class="cta-box shadow-lg">
+            <h2>Punya Ide Besar?<br>Mari Berkolaborasi.</h2>
+            <p class="mb-5 opacity-75">Tim ahli kami siap membantu Anda mewujudkan visi menjadi aksi.</p>
+            <a href="contact.html" class="btn btn-light rounded-pill px-5 py-3 fw-bold">START A PROJECT</a>
+        </section>
+    </div>
+
+<footer class="footer bg-white">
+  <div class="container text-start">
+    <div class="row g-5 mb-5">
+      <div class="col-lg-5">
+        <a class="spark-logo mb-4" href="index.html">
+          <div class="spark-icon"></div>
+          <span class="spark-text">LUMINOVA</span>
+        </a>
+        <p class="text-muted small pe-lg-5">
+          Membangun koneksi yang bermakna antara brand dan audiens melalui kreativitas tanpa batas.
+        </p>
+        <div class="d-flex gap-3 mt-4">
+          <a href="https://www.instagram.com" target="_blank" class="text-dark fs-5"><i class="bi bi-instagram"></i></a>
+          <a href="https://www.linkedin.com" target="_blank" class="text-dark fs-5"><i class="bi bi-linkedin"></i></a>
+          <a href="https://www.youtube.com" target="_blank" class="text-dark fs-5"><i class="bi bi-youtube"></i></a>
+          <a href="https://www.facebook.com" target="_blank" class="text-dark fs-5"><i class="bi bi-facebook"></i></a>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3 ms-lg-auto">
+        <h6 class="fw-bold mb-4">Navigation</h6>
+        <ul class="list-unstyled">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-4">
+        <h6 class="fw-bold mb-4">Contact Office</h6>
+        <p class="text-muted small mb-2">
+          <i class="bi bi-geo-alt-fill text-primary me-2"></i> Senopati No. 12, Jakarta Selatan
+        </p>
+        <p class="text-muted small mb-2">
+          <i class="bi bi-envelope-fill text-primary me-2"></i> hello@luminova.com
+        </p>
+        <p class="text-muted small">
+          <i class="bi bi-telephone-fill text-primary me-2"></i> +62 21 1234 5678
+        </p>
+      </div>
+    </div>
+
+    <div class="pt-5 border-top text-center">
+      <small class="text-muted">© 2025 Luminova Creative. All Rights Reserved.</small>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

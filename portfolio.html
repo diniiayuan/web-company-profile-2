@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Luminova Creative | Our Best Works</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --primary: #0066ff;
+            --dark: #0f1113;
+            --soft: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--dark);
+            padding-top: 90px;
+        }
+
+        /* --- NAVBAR (Konsisten) --- */
+        .navbar {
+            background: rgba(255, 255, 255, .95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+        .spark-logo { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--dark); }
+        .spark-icon {
+            width: 42px; height: 42px;
+            background: linear-gradient(135deg, #0066ff, #00c2ff);
+            border-radius: 14px 4px; position: relative;
+        }
+        .spark-icon::after {
+            content: ""; width: 14px; height: 14px; background: #fff;
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%) rotate(45deg);
+            border-radius: 3px;
+        }
+        .spark-text { font-weight: 800; letter-spacing: 2px; }
+        .nav-link { font-weight: 700; text-transform: uppercase; font-size: .85rem; margin: 0 12px; transition: 0.3s; }
+        .nav-link.active { color: var(--primary) !important; }
+        .nav-link:hover { color: var(--primary) !important; }
+        .btn-contact-nav { background: var(--dark); color: #fff !important; padding: 12px 30px; border-radius: 100px; font-weight: 700; text-decoration: none; font-size: 0.85rem; }
+
+        /* --- PAGE HEADER --- */
+        .page-header {
+            padding: 120px 0 80px;
+            background: linear-gradient(rgba(15, 17, 19, 0.8), rgba(15, 17, 19, 0.8)), 
+                        url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=2070') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;
+            color: white !important;
+            text-align: center;
+        }
+        .page-header h1 { font-weight: 800; font-size: clamp(2.5rem, 5vw, 4rem); color: white !important; margin-bottom: 20px; }
+
+        /* --- PORTFOLIO SECTION --- */
+        .portfolio-section { padding: 80px 0; }
+        .portfolio-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 24px;
+            background: #fff;
+            border: 1px solid #eee;
+            transition: 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            height: 100%;
+        }
+        .portfolio-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-color: var(--primary);
+        }
+        .portfolio-img-wrapper { overflow: hidden; height: 280px; }
+        .portfolio-card img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+        .portfolio-card:hover img { transform: scale(1.1); }
+        .portfolio-info { padding: 30px; }
+        .portfolio-info h5 { font-weight: 800; margin-bottom: 8px; font-size: 1.25rem; }
+        .portfolio-info small { color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- FILTER BUTTONS --- */
+        .filter-buttons .btn {
+            font-weight: 700;
+            border-radius: 100px;
+            margin: 5px;
+            padding: 10px 25px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+        .filter-buttons .btn-primary { background: var(--primary) !important; border-color: var(--primary) !important; }
+        .filter-buttons .btn-outline-primary { color: var(--dark); border-color: #eee; }
+        .filter-buttons .btn-outline-primary:hover { background: var(--primary); border-color: var(--primary); color: white; }
+
+        /* --- FOOTER --- */
+        .footer { padding: 100px 0 40px; border-top: 1px solid #eee; background: white; }
+        .footer a { text-decoration: none; color: #777; display: block; margin-bottom: 10px; transition: 0.3s; }
+        .footer a:hover { color: var(--primary); }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="spark-logo" href="index.html">
+                <div class="spark-icon"></div>
+                <span class="spark-text">LUMINOVA</span>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+                <ul class="navbar-nav align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <a class="btn-contact-nav px-4" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>Portofolio Kreatif</h1>
+            <p class="lead opacity-75">Capaian terbaik Luminova dalam menghidupkan visi menjadi realitas.</p>
+        </div>
+    </header>
+
+    <section class="portfolio-section">
+        <div class="container">
+            <div class="text-center mb-5 filter-buttons" id="filter-buttons">
+                <button class="btn btn-primary active" data-category="all">Semua Proyek</button>
+                <button class="btn btn-outline-primary" data-category="event">Event Management</button>
+                <button class="btn btn-outline-primary" data-category="production">Creative Production</button>
+                <button class="btn btn-outline-primary" data-category="branding">Branding</button>
+            </div>
+
+            <div class="row g-4" id="portfolio-grid">
+                <div class="col-lg-4 col-md-6 portfolio-item" data-category="event">
+                    <div class="portfolio-card">
+                        <div class="portfolio-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=800" alt="Corporate Event">
+                        </div>
+                        <div class="portfolio-info">
+                            <small>Event Management</small>
+                            <h5>Tech Summit 2024</h5>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 portfolio-item" data-category="production">
+                    <div class="portfolio-card">
+                        <div class="portfolio-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?q=80&w=800" alt="Production">
+                        </div>
+                        <div class="portfolio-info">
+                            <small>Creative Production</small>
+                            <h5>Cinematic Product Launch</h5>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 portfolio-item" data-category="branding">
+                    <div class="portfolio-card">
+                        <div class="portfolio-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1557838923-2985c318be48?q=80&w=800" alt="Branding">
+                        </div>
+                        <div class="portfolio-info">
+                            <small>Branding</small>
+                            <h5>Fintech Rebranding</h5>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 portfolio-item" data-category="event">
+                    <div class="portfolio-card">
+                        <div class="portfolio-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?q=80&w=800" alt="Gala Dinner">
+                        </div>
+                        <div class="portfolio-info">
+                            <small>Event Management</small>
+                            <h5>Corporate Gala Dinner</h5>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 portfolio-item" data-category="production">
+                    <div class="portfolio-card">
+                        <div class="portfolio-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=800" alt="Ad Video">
+                        </div>
+                        <div class="portfolio-info">
+                            <small>Creative Production</small>
+                            <h5>TV Commercial Campaign</h5>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 portfolio-item" data-category="branding">
+                    <div class="portfolio-card">
+                        <div class="portfolio-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=800" alt="Visual Identity">
+                        </div>
+                        <div class="portfolio-info">
+                            <small>Branding</small>
+                            <h5>Modern Brand Guidelines</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <footer class="footer bg-white">
+  <div class="container text-start">
+    <div class="row g-5 mb-5">
+      <div class="col-lg-5">
+        <a class="spark-logo mb-4" href="index.html">
+          <div class="spark-icon"></div>
+          <span class="spark-text">LUMINOVA</span>
+        </a>
+        <p class="text-muted small pe-lg-5">
+          Membangun koneksi yang bermakna antara brand dan audiens melalui kreativitas tanpa batas.
+        </p>
+        <div class="d-flex gap-3 mt-4">
+          <a href="https://www.instagram.com" target="_blank" class="text-dark fs-5"><i class="bi bi-instagram"></i></a>
+          <a href="https://www.linkedin.com" target="_blank" class="text-dark fs-5"><i class="bi bi-linkedin"></i></a>
+          <a href="https://www.youtube.com" target="_blank" class="text-dark fs-5"><i class="bi bi-youtube"></i></a>
+          <a href="https://www.facebook.com" target="_blank" class="text-dark fs-5"><i class="bi bi-facebook"></i></a>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3 ms-lg-auto">
+        <h6 class="fw-bold mb-4">Navigation</h6>
+        <ul class="list-unstyled">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-4">
+        <h6 class="fw-bold mb-4">Contact Office</h6>
+        <p class="text-muted small mb-2">
+          <i class="bi bi-geo-alt-fill text-primary me-2"></i> Senopati No. 12, Jakarta Selatan
+        </p>
+        <p class="text-muted small mb-2">
+          <i class="bi bi-envelope-fill text-primary me-2"></i> hello@luminova.com
+        </p>
+        <p class="text-muted small">
+          <i class="bi bi-telephone-fill text-primary me-2"></i> +62 21 1234 5678
+        </p>
+      </div>
+    </div>
+
+    <div class="pt-5 border-top text-center">
+      <small class="text-muted">© 2025 Luminova Creative. All Rights Reserved.</small>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterContainer = document.getElementById('filter-buttons');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+            const allButtons = filterContainer.querySelectorAll('.btn');
+
+            filterContainer.addEventListener('click', function(e) {
+                if (e.target.classList.contains('btn')) {
+                    const category = e.target.getAttribute('data-category');
+
+                    // Reset buttons
+                    allButtons.forEach(btn => {
+                        btn.classList.remove('active', 'btn-primary');
+                        btn.classList.add('btn-outline-primary');
+                    });
+                    
+                    e.target.classList.add('active', 'btn-primary');
+                    e.target.classList.remove('btn-outline-primary');
+
+                    // Filter logic
+                    portfolioItems.forEach(item => {
+                        if (category === 'all' || item.getAttribute('data-category') === category) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
